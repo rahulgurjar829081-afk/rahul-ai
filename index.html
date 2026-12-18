@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b18" />
+    <meta
+      name="description"
+      content="Rahul AI brings chat, creative tools, research, and voice into one thoughtful workspace."
+    />
+    <title>Rahul AI — Your ideas, amplified</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%2210%22 fill=%22%237b76e8%22/%3E%3Cpath fill=%22white%22 d=%22M10 10h8v8h-8zm12 0h8v8h-8zM10 22h8v8h-8zm12 0h8v8h-8z%22/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" data-page="home" aria-label="Rahul AI home">
+          <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+          <span>rahul<span class="brand-ai">.ai</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="primary-nav">
+          <button class="nav-link active" data-page="home"><span class="nav-icon" data-icon="grid"></span><span data-copy="nav.home">Overview</span></button>
+          <button class="nav-link" data-page="chat"><span class="nav-icon" data-icon="message"></span><span data-copy="nav.chat">AI Chat</span><span class="nav-badge">⌘ K</span></button>
+          <button class="nav-link" data-page="image"><span class="nav-icon" data-icon="image"></span><span data-copy="nav.image">Image studio</span></button>
+          <button class="nav-link" data-page="video"><span class="nav-icon" data-icon="film"></span><span data-copy="nav.video">Video studio</span><span class="soon-dot"></span></button>
+          <button class="nav-link" data-page="research"><span class="nav-icon" data-icon="file"></span><span data-copy="nav.research">Research & PDF</span></button>
+          <button class="nav-link" data-page="voice"><span class="nav-icon" data-icon="wave"></span><span data-copy="nav.voice">Voice assistant</span></button>
+        </nav>
+        <div class="workspace-label secondary-label">ACCOUNT</div>
+        <nav class="primary-nav">
+          <button class="nav-link" data-page="plans"><span class="nav-icon" data-icon="sparkle"></span><span data-copy="nav.plans">Plans & billing</span></button>
+          <button class="nav-link" data-page="admin"><span class="nav-icon" data-icon="shield"></span><span>Owner admin</span></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="upgrade-card">
+            <div class="upgrade-icon"><span data-icon="sparkle"></span></div>
+            <p class="upgrade-title">A little more magic?</p>
+            <p class="upgrade-copy">Unlock more creations with Pro.</p>
+            <button class="upgrade-button" data-page="plans">Explore plans <span>↗</span></button>
+          </div>
+          <button class="profile-button" id="profile-button">
+            <span class="avatar">R</span>
+            <span class="profile-copy"><strong>Rahul Sharma</strong><small>Free plan</small></span>
+            <span class="profile-menu-icon" data-icon="dots"></span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu icon-button" id="mobile-menu" aria-label="Open navigation"><span data-icon="menu"></span></button>
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="current-page">Overview</strong></div>
+          <div class="topbar-actions">
+            <label class="locale-select" aria-label="Country and currency">
+              <span class="locale-flag" id="locale-flag">🇮🇳</span>
+              <select id="currency-select" aria-label="Choose country and currency">
+                <option value="INR">India · INR ₹</option>
+                <option value="USD">United States · USD $</option>
+                <option value="EUR">Europe · EUR €</option>
+                <option value="GBP">United Kingdom · GBP £</option>
+                <option value="AED">UAE · AED د.إ</option>
+              </select>
+              <span class="chevron" data-icon="chevron"></span>
+            </label>
+            <button class="language-toggle" id="language-toggle" aria-label="Switch language">हि <span>EN</span></button>
+            <button class="icon-button notification-button" aria-label="Notifications"><span data-icon="bell"></span><i></i></button>
+            <button class="topbar-avatar" id="open-login" aria-label="Sign in">R</button>
+          </div>
+        </header>
+        <div class="page-container" id="page-container" tabindex="-1"></div>
+      </main>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close icon-button" id="close-modal" aria-label="Close"><span data-icon="close"></span></button>
+        <a class="brand modal-brand" href="#"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>rahul<span class="brand-ai">.ai</span></span></a>
+        <div class="modal-eyebrow">YOUR NEXT BIG IDEA STARTS HERE</div>
+        <h2 id="modal-title">Welcome to your<br /><span>creative space.</span></h2>
+        <p class="modal-copy">One account for every idea, answer, and little spark of inspiration.</p>
+        <div class="auth-tabs"><button class="auth-tab active" data-auth="signup">Create account</button><button class="auth-tab" data-auth="login">Sign in</button></div>
+        <form id="auth-form">
+          <label class="form-label">Your name<input id="auth-name" name="name" placeholder="Rahul Sharma" autocomplete="name" /></label>
+          <label class="form-label">Email address<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required /></label>
+          <label class="form-label">Password<input name="password" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required /></label>
+          <button class="button button-primary auth-submit" type="submit">Create your free account <span>→</span></button>
+        </form>
+        <p class="auth-footnote">By continuing, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
